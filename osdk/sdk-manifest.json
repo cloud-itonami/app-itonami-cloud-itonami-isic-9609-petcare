@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9609Petcar",
+  "ontologySha256": "4b29b3037e01f1a7c56419bdf74e4a55b533bdf1cdd01301acb73bda195a7810",
+  "ontologyMetadataSha256": "0f851abd055f0b0c9098144216bc1baba76251c1669091de6db6c08b6d2acfb6",
+  "sdkTreeSha256": "0424ebd0f36e6e037e4543c95a0d595ee01c3db2db8c2e2333ad04ffa2121d04",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "33f2d6867f9315d630ddbf7554e7e8e5dc2a6b246a3e8efb45ee96b34c49ff18"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ae377e13c144bcc9cf8f9e3c979016ff2f9f539c203270bc5f8c4af38ecd9ddb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bf39b2f39429d3220a6cd7af6c095e96eaded8309f4ac2861224af46113ed5b7"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceCarePhase.ts",
+      "sha256": "6a6f2e79c338df5d19197980ef879bac2e4b4ffa8696880d29e08172ffbd7685"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateServiceRegistry.ts",
+      "sha256": "bf30a0675838e204a91d6d4a3108e41bc2294f4632a9c17a9cb7721745781c29"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateCareSession.ts",
+      "sha256": "e382a0bc9f3ba51c148c33723b333fb71978ae599d93c57062dac64404f0cfb0"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAnimalFact.ts",
+      "sha256": "ba7f78913854d2f8799553c8686d10677290120d70543b6120a86207143a54f3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAnimalFact.ts",
+      "sha256": "d16f5de7f0c3485731a768594f9a6be0e24ad305a0e1e9a4c1bc0cbf28a64bcc"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c00325be50a370726b644beb008cb60b810056cdeee61c1c33012bc1f414185c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6823afb1abc35a6014c9ac6eab11e65741b795287596d8702c57ef7b48d98509"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimalFact.ts",
+      "sha256": "c273d89350d026c7ac5524b7d3b5abf805b48c9d2ca97f96e8f630e164a48fdb"
+    },
+    {
+      "path": "sdk/ontology/objects/CareOperator.ts",
+      "sha256": "ab66a49dd34b4fa83b6f7761ecd473924b5f03879bb27cc0d8d5a22061df6256"
+    },
+    {
+      "path": "sdk/ontology/objects/CarePhase.ts",
+      "sha256": "8eb06e5b17e87b76f8bbcb5af02f94b21e8032648ab95fabfbf6979651fb7f9f"
+    },
+    {
+      "path": "sdk/ontology/objects/PetCareSession.ts",
+      "sha256": "ecebced982978decdfb208f782ddc1f257223000fcd54f3b3857cc57ff4cc490"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRegistry.ts",
+      "sha256": "2c09e0e75797c94cd9a2786cdc79714d5e4c6675d8cc028570469e5a48d013a9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
