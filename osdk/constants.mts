@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9609-petcare" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.petcareservices" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9609petcare" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9609Petcar" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Pet Care Services Ontology" as const;
-export const ONTOLOGY_SUMMARY = "ISIC 9609 satellite ontology for pet care services (grooming, boarding, training) with governor-controlled phases, fact registries, and operator console workflows." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/pet-care-services-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9609 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9609: cloud-itonami-isic-9609-petcare" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9609PetcareToRepositoryAnchor",
+    "fromObject": "Isic9609SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9609PetcareToCanonicalParent",
+    "fromObject": "Isic9609SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9609-petcare-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PetCareSession": "sessionId",
-  "CarePhase": "phaseId",
-  "AnimalFact": "factId",
-  "CareOperator": "operatorId",
-  "ServiceRegistry": "registryId"
+  "Isic9609SchemeEntry": "schemeEntryId",
+  "Isic9609ConceptNode": "conceptNodeId",
+  "Isic9609CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9609Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "initiate-care-session": {
-    "objectType": "PetCareSession",
-    "primaryKey": "sessionId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9609SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "advance-care-phase": {
-    "objectType": "CarePhase",
-    "primaryKey": "phaseId"
+  "register-concept-node": {
+    "objectType": "Isic9609ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "register-animal-fact": {
-    "objectType": "AnimalFact",
-    "primaryKey": "factId"
-  },
-  "verify-animal-fact": {
-    "objectType": "AnimalFact",
-    "primaryKey": "factId"
-  },
-  "deactivate-service-registry": {
-    "objectType": "ServiceRegistry",
-    "primaryKey": "registryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9609CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

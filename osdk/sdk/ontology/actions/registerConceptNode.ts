@@ -8,11 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateCareSession {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    animalName: {
-      displayName: 'AnimalName';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,52 +59,34 @@ export namespace initiateCareSession {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    operatorId: {
-      displayName: 'OperatorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    registryId: {
-      displayName: 'RegistryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    serviceType: {
-      displayName: 'ServiceType';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    species: {
-      displayName: 'Species';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -104,10 +104,16 @@ export namespace initiateCareSession {
   };
 
   /**
-   * Creates a new pet care session and transitions it into the intake phase via the governor.
+   * Deterministically register a ISIC-9609 concept node from the official codebook.
    */
   export interface Params {
-    readonly animalName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,21 +123,15 @@ export namespace initiateCareSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStart?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly serviceType: ActionParam.PrimitiveType<'string'>;
-
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly species: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace initiateCareSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new pet care session and transitions it into the intake phase via the governor.
+     * Deterministically register a ISIC-9609 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateCareSession.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateCareSession.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new pet care session and transitions it into the intake phase via the governor.
+ * Deterministically register a ISIC-9609 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} animalName
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"string">} [registryId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledStart]
- * @param {ActionParam.PrimitiveType<"string">} serviceType
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} species
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateCareSession extends ActionDefinition<initiateCareSession.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateCareSession';
-    description: 'Creates a new pet care session and transitions it into the intake phase via the governor.';
-    displayName: 'Initiate Care Session';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-9609 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      PetCareSession: {
+      Isic9609ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateCareSession.ParamsDefinition;
-    rid: 'ri.action.initiate-care-session';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-care-session';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: initiateCareSession.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'initiateCareSession';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'initiate-care-session';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateCareSession: initiateCareSession = {
-  apiName: 'initiateCareSession',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'initiate-care-session',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

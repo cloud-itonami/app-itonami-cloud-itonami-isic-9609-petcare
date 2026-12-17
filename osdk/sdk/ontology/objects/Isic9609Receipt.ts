@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PetCareSession } from './PetCareSession.js';
-import type { CarePhase } from './CarePhase.js';
+import type { Isic9609SchemeEntry } from './Isic9609SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareOperator {
+export namespace Isic9609Receipt {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnDuty'
-    | 'lastActiveAt'
-    | 'operatorId'
-    | 'operatorName'
-    | 'phaseId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly managedSessions: PetCareSession.ObjectSet;
-    readonly phase: $SingleLinkAccessor<CarePhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9609SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +70,39 @@ export namespace CareOperator {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnDuty'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOnDuty: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RootCid'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace CareOperator {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareOperator, CareOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9609Receipt, Isic9609Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperator.Props = keyof CareOperator.Props,
-  > = $Osdk.Instance<CareOperator, OPTIONS, K>;
+    K extends keyof Isic9609Receipt.Props = keyof Isic9609Receipt.Props,
+  > = $Osdk.Instance<Isic9609Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareOperator.Props = keyof CareOperator.Props,
+    K extends keyof Isic9609Receipt.Props = keyof Isic9609Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareOperator extends $ObjectTypeDefinition {
+export interface Isic9609Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareOperator';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic9609Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareOperator.ObjectSet;
-    props: CareOperator.Props;
-    linksType: CareOperator.Links;
-    strictProps: CareOperator.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'CareOperator';
-    description: 'A human operator authorized to execute and govern pet care sessions through the operator console.';
-    displayName: 'Care Operator';
+    objectSet: Isic9609Receipt.ObjectSet;
+    props: Isic9609Receipt.Props;
+    linksType: Isic9609Receipt.Links;
+    strictProps: Isic9609Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9609Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9609.';
+    displayName: 'ISIC-9609 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface CareOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedSessions: $ObjectMetadata.Link<PetCareSession, true>;
-      phase: $ObjectMetadata.Link<CarePhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9609SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +205,39 @@ export interface CareOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnDuty'
+       *   display name: 'OntologyVerificationState'
        */
-      isOnDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'ReceiptId'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RootCid'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'SchemeEntryId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface CareOperator extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareOperator';
+    rid: 'ri.Isic9609Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareOperator = {
+export const Isic9609Receipt = {
   type: 'object',
-  apiName: 'CareOperator',
+  apiName: 'Isic9609Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareOperator',
+    rid: 'ri.Isic9609Receipt',
   },
-} satisfies CareOperator & { internalDoNotUseMetadata: { rid: string } } as CareOperator;
+} satisfies Isic9609Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9609Receipt;
