@@ -1,5 +1,3 @@
-export { advanceCarePhase } from './actions/advanceCarePhase.js';
-export { deactivateServiceRegistry } from './actions/deactivateServiceRegistry.js';
-export { initiateCareSession } from './actions/initiateCareSession.js';
-export { registerAnimalFact } from './actions/registerAnimalFact.js';
-export { verifyAnimalFact } from './actions/verifyAnimalFact.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PetCareSession } from './PetCareSession.js';
+import type { Isic9609ConceptNode } from './Isic9609ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceRegistry {
+export namespace Isic9609CrosswalkEdge {
   export type PropertyKeys =
-    | 'basePrice'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'isicSubclass'
-    | 'registeredAt'
-    | 'registryId'
-    | 'serviceName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: PetCareSession.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9609ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BasePrice'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly basePrice: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ServiceRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicSubclass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicSubclass: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registryId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly serviceName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ServiceRegistry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceRegistry, ServiceRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9609CrosswalkEdge, Isic9609CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRegistry.Props = keyof ServiceRegistry.Props,
-  > = $Osdk.Instance<ServiceRegistry, OPTIONS, K>;
+    K extends keyof Isic9609CrosswalkEdge.Props = keyof Isic9609CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9609CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRegistry.Props = keyof ServiceRegistry.Props,
+    K extends keyof Isic9609CrosswalkEdge.Props = keyof Isic9609CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceRegistry extends $ObjectTypeDefinition {
+export interface Isic9609CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceRegistry';
-  primaryKeyApiName: 'registryId';
+  apiName: 'Isic9609CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceRegistry.ObjectSet;
-    props: ServiceRegistry.Props;
-    linksType: ServiceRegistry.Links;
-    strictProps: ServiceRegistry.StrictProps;
-    requiredProps: 'registryId';
-    apiName: 'ServiceRegistry';
-    description: 'A registry entry mapping available pet care services to ISIC 9609 sub-classifications and pricing tiers.';
-    displayName: 'Service Registry';
+    objectSet: Isic9609CrosswalkEdge.ObjectSet;
+    props: Isic9609CrosswalkEdge.Props;
+    linksType: Isic9609CrosswalkEdge.Links;
+    strictProps: Isic9609CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9609CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9609 concepts to external registries.';
+    displayName: 'ISIC-9609 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface ServiceRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<PetCareSession, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9609ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BasePrice'
+       *   display name: 'CanonicalTargetId'
        */
-      basePrice: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ServiceRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicSubclass'
+       *   display name: 'OntologyVerificationState'
        */
-      isicSubclass: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryId'
+       *   display name: 'TargetConceptCode'
        */
-      registryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceName'
+       *   display name: 'TargetSchemeCode'
        */
-      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ServiceRegistry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceRegistry';
+    rid: 'ri.Isic9609CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'registryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceRegistry = {
+export const Isic9609CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceRegistry',
+  apiName: 'Isic9609CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceRegistry',
+    rid: 'ri.Isic9609CrosswalkEdge',
   },
-} satisfies ServiceRegistry & { internalDoNotUseMetadata: { rid: string } } as ServiceRegistry;
+} satisfies Isic9609CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9609CrosswalkEdge;
